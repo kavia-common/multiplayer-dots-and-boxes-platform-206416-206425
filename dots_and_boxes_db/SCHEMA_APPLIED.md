@@ -16,6 +16,7 @@ Use:
 - `game_edges`
 - `game_boxes`
 - `game_events`
+- `game_room_states` (added for backend snapshot persistence)
 
 ## Important schema alignment note
 The existing `users` table does **not** have a `username` column.
@@ -34,7 +35,10 @@ A case-insensitive unique index was applied on `lower(display_name)` instead.
 - `idx_game_edges_claimed` on `game_edges (game_id, claimed_by_seat) WHERE claimed_by_seat IS NOT NULL`
 - `idx_game_boxes_claimed` on `game_boxes (game_id, claimed_by_seat)`
 - `idx_game_players_user_id` on `game_players (user_id)`
+- `idx_game_room_states_updated_at` on `game_room_states (updated_at DESC)`
 
 ## Notes
 - `pgcrypto` extension is enabled (for `gen_random_uuid()`).
 - `game_scores` has an `updated_at` trigger using `trg_set_updated_at()` (already present).
+- Backend persistence uses `db_connection.txt`. If the backend cannot locate it via its default relative-path logic, set `DOTS_DB_CONNECTION_FILE` to point to:
+  `multiplayer-dots-and-boxes-platform-206416-206425/dots_and_boxes_db/db_connection.txt`
